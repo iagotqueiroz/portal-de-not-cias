@@ -34,3 +34,32 @@
 .text-sm {
     font: var(--text-sm);
 }
+
+@media (width < 80em) {
+    #featured {
+        display: grid;
+        grid-auto-flow: row;
+        grid-template-columns: 1fr;
+
+        & :nth-child(2).grid-cols-2 {
+            grid-template-columns: 1fr;
+        }
+  }
+
+    #featured figure:only-of-type {
+        & img {
+            width: 90vw;
+            height: 380px;
+            object-fit: cover;
+        }
+
+        & figcaption h2 {
+            display: -webkit-box;
+            line-clamp: 3; 
+            -webkit-line-clamp: 3; /* número de linhas no mobile */
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            max-width: 250px;
+        }
+    }
+}
